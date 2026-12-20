@@ -4,7 +4,9 @@
   "description": "Public repo to generate unlimited synthetic traffic for AcesoLoop",
   "scripts": {
     "test:e2e": "playwright test",
-    "benchmark": "node scripts/benchmark.mjs"
+    "benchmark": "node scripts/benchmark.mjs",
+    "canary": "node scripts/canary.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.40.0"
