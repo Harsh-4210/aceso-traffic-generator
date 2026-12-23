@@ -5,6 +5,10 @@ on:
     - cron: "0 */6 * * *"
   workflow_dispatch:
 
+# Read-only token: this job only checks out the repo and uploads artifacts.
+permissions:
+  contents: read
+
 concurrency:
   group: synthetic-traffic-looper
   cancel-in-progress: false
@@ -15,13 +19,17 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Do not leave the job token in .git/config for the install scripts to read.
+          persist-credentials: false
       
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        # Install exactly what package-lock.json pins.
+        run: npm ci
 
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
